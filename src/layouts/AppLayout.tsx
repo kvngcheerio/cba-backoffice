@@ -1,0 +1,25 @@
+import { Outlet, Navigate } from 'react-router-dom';
+import { Sidebar } from '@/components/Sidebar';
+import { Topbar } from '@/components/Topbar';
+import { useAuthStore } from '@/store/auth';
+import { PHASE_ROUTES } from '@/config/auth-flow';
+
+export default function AppLayout() {
+  const phase = useAuthStore((s) => s.phase);
+
+  if (phase !== 'authenticated') {
+    return <Navigate to={PHASE_ROUTES[phase]} replace />;
+  }
+
+  return (
+    <div className="flex h-screen overflow-hidden">
+      <Sidebar />
+      <div className="flex flex-1 flex-col overflow-hidden">
+        <Topbar />
+        <main className="flex-1 overflow-y-auto p-4 lg:p-6">
+          <Outlet />
+        </main>
+      </div>
+    </div>
+  );
+}
